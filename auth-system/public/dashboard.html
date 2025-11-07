@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { background: #0d1117; color: #e6edf3; font-family: Poppins, sans-serif; text-align: center; }
+    button { padding: 10px; margin-top: 20px; background: #da3633; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Welcome, <span id="username"></span> 👋</h1>
+  <button id="logout">Logout</button>
+
+  <script>
+    const user = localStorage.getItem('user');
+    if (!user) window.location.href = "login.html";
+    document.getElementById('username').textContent = user;
+
+    document.getElementById('logout').onclick = () => {
+      localStorage.removeItem('user');
+      window.location.href = "login.html";
+    };
+  </script>
+</body>
+</html>

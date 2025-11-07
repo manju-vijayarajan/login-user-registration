@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Secure Auth</title>
+  <style>
+    body { background: #0d1117; color: #e6edf3; font-family: Poppins, sans-serif; text-align: center; }
+    input, button { padding: 10px; margin: 5px; border-radius: 5px; border: none; }
+    input { width: 250px; background: #161b22; color: #fff; }
+    button { background: #1f6feb; color: white; cursor: pointer; }
+    button:hover { background: #58a6ff; }
+  </style>
+</head>
+<body>
+  <h1>🔐 User Login</h1>
+  <form id="loginForm">
+    <input name="usernameOrEmail" placeholder="Username or Email" required><br>
+    <input name="password" placeholder="Password" type="password" required><br>
+    <button type="submit">Login</button>
+  </form>
+  <p id="msg"></p>
+  <p>Don’t have an account? <a href="register.html" style="color:#58a6ff;">Register</a></p>
+
+  <script>
+    document.getElementById('loginForm').onsubmit = async e => {
+      e.preventDefault();
+      const form = e.target;
+      const body = {
+        usernameOrEmail: form.usernameOrEmail.value,
+        password: form.password.value
+      };
+
+      const res = await fetch('/api/auth/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        localStorage.setItem('user', data.username);
+        window.location.href = "dashboard.html";
+      } else {
+        document.getElementById('msg').textContent = data.error;
+      }
+    };
+  </script>
+</body>
+</html>
